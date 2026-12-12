@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        input[type="url"] {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="url"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .qr-box {
+            margin-top: 25px;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #qrImage {
+            display: none;
+            border: 10px solid white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>QR Code Generator</h1>
+        <p class="error" id="errorText">Please enter a valid URL.</p>
+        
+        <input type="url" id="urlInput" placeholder="e.g. https://www.google.com" required>
+        <button onclick="generateQR()">Generate QR Code</button>
+
+        <div class="qr-box">
+            <!-- The generated QR code will be displayed here -->
+            <img id="qrImage" src="" alt="Generated QR Code">
+        </div>
+    </div>
+
+    <script>
+        function generateQR() {
+            const urlInput = document.getElementById('urlInput').value.trim();
+            const qrImage = document.getElementById('qrImage');
+            const errorText = document.getElementById('errorText');
+
+            // Basic validation to check if input is empty
+            if (urlInput === '') {
+                errorText.style.display = 'block';
+                qrImage.style.display = 'none';
+                return;
+            }
+
+            // Hide error message if valid
+            errorText.style.display = 'none';
+
+            // Encode the URL so it can be safely passed in the API query string
+            const encodedUrl = encodeURIComponent(urlInput);
+
+            // We use the free goqr.me API to generate the QR code image
+            const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodedUrl}`;
+
+            // Update the image source to the API URL and make it visible
+            qrImage.src = apiUrl;
+            qrImage.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
